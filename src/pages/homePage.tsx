@@ -1,11 +1,19 @@
+import Pong from "@/Apps/Pong/App";
 import { Button } from "@/components/ui/button"
-import Window from "@/components/window"
+import { useState } from "react"
 
 export default function HomePage(){
 
-    return(
-        <Window Component={<Button variant="outline">Button</Button> }/>
+    const [isOpen, setIsOpen] = useState(false);
 
-    );
+
+    return(
+        <>
+      <Button variant="outline" onDoubleClick={() => setIsOpen(true)}>
+      Button
+      </Button>
+      {isOpen && <Pong />}
+      </>
+);
 
 }

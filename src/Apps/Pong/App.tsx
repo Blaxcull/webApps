@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import Window from "@/components/window";
 import LeftVertical from "./components/LeftVertical";
 import RightVertical from "./components/RightVertical";
+import Ball from "./components/Ball";
+
 
 const Pong = () => {
 
@@ -46,13 +48,15 @@ const containerRef = useRef<HTMLDivElement | null>(null);
           className=" relative w-full h-full min-h-30 min-w-30 flex flex-col items-start justify-center relative   border-2 border-red-500 bg-white"
 
           style={{
-            width: boxSize,
+            width: boxSize*1.5,
             height: boxSize,
           }}
+          id="gameWindow"
 
     onClick={handleWindowClick}
           >
           <LeftVertical />
+          <Ball />
           <RightVertical />
         </div>
       </div>

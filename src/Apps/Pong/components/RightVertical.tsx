@@ -15,7 +15,7 @@ const RightVertical = () => {
       if (!parent || !child) return;
 
       const maxTop = Math.max(0, parent.clientHeight - child.clientHeight);
-      const step = 4;
+      const step = 7;
 
       let newTop = top;
 
@@ -37,7 +37,6 @@ const RightVertical = () => {
     return () => cancelAnimationFrame(animationFrameId);
   }, [top]);
 
-  // Auto-center on resize (same as left)
   useEffect(() => {
     const child = divRef.current;
     const parent = child?.parentElement;
@@ -59,7 +58,8 @@ const RightVertical = () => {
     <div
       ref={divRef}
       className="bg-black w-5 h-25 absolute"
-      style={{ top: `${top}px`, right: '0px' }}
+      style={{ top: `${top}px`, right: '20px' }}
+      id='rightVertical'
     />
   );
 };

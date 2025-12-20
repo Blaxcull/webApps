@@ -5,8 +5,7 @@ export const isKeyPressed = (key: string) => pressedKeys.has(key.toLowerCase());
 
 window.addEventListener('keydown', (e) => {
   pressedKeys.add(e.key.toLowerCase());
-  // Prevent default for game keys
-  if (['w', 's', 'arrowup', 'arrowdown'].includes(e.key.toLowerCase())) {
+  if (['w','a','d', 's', 'arrowup', 'arrowdown'].includes(e.key.toLowerCase())) {
     e.preventDefault();
   }
 });

@@ -6,7 +6,6 @@ const LeftVertical = () => {
   const divRef = useRef<HTMLDivElement>(null);
   const [top, setTop] = useState(0);
 
-  // 🔁 Move paddle on every frame based on key state
   useEffect(() => {
     let animationFrameId: number;
 
@@ -16,7 +15,7 @@ const LeftVertical = () => {
       if (!parent || !child) return;
 
       const maxTop = Math.max(0, parent.clientHeight - child.clientHeight);
-      const step = 4; // smaller step for smooth movement
+      const step = 7; // smaller step for smooth movement
 
       let newTop = top;
 
@@ -38,9 +37,8 @@ const LeftVertical = () => {
     return () => cancelAnimationFrame(animationFrameId);
   }, [top]);
 
-  // 🔥 Auto-center on resize
   useEffect(() => {
-    const child = divRef.current;
+      const child = divRef.current;
     const parent = child?.parentElement;
     if (!parent || !child) return;
 
@@ -50,6 +48,7 @@ const LeftVertical = () => {
     });
 
     resizeObserver.observe(parent);
+
     const centeredTop = (parent.clientHeight - child.clientHeight) / 2;
     setTop(Math.max(0, centeredTop));
 
@@ -60,7 +59,8 @@ const LeftVertical = () => {
     <div
       ref={divRef}
       className="bg-black w-5 h-25 absolute"
-      style={{ top: `${top}px`, left: '0px' }}
+      style={{ top: `${top}px`, left: '20px' }}
+      id="leftVertical"
     />
   );
 };

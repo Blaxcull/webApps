@@ -5,38 +5,10 @@ import { isKeyPressed } from './keyState';
 const RightVertical = () => {
   const divRef = useRef<HTMLDivElement>(null);
   const [top, setTop] = useState(0);
+  const animationRef = useRef<number | undefined>(undefined);
+  const lastTimeRef = useRef<number>(0);
 
-  useEffect(() => {
-    let animationFrameId: number;
-
-    const updatePosition = () => {
-      const child = divRef.current;
-      const parent = child?.parentElement;
-      if (!parent || !child) return;
-
-      const maxTop = Math.max(0, parent.clientHeight - child.clientHeight);
-      const step = 7;
-
-      let newTop = top;
-
-      if (isKeyPressed('arrowup')) {
-        newTop = Math.max(0, newTop - step);
-      }
-      if (isKeyPressed('arrowdown')) {
-        newTop = Math.min(maxTop, newTop + step);
-      }
-
-      if (newTop !== top) {
-        setTop(newTop);
-      }
-
-      animationFrameId = requestAnimationFrame(updatePosition);
-    };
-
-    animationFrameId = requestAnimationFrame(updatePosition);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [top]);
-
+  // Center paddle on mount and resize
   useEffect(() => {
     const child = divRef.current;
     const parent = child?.parentElement;
@@ -54,11 +26,56 @@ const RightVertical = () => {
     return () => resizeObserver.disconnect();
   }, []);
 
+  // Smooth animation loop
+  useEffect(() => {
+    const animate = (timestamp: number) => {
+      if (!lastTimeRef.current) lastTimeRef.current = timestamp;
+      const deltaTime = timestamp - lastTimeRef.current;
+      lastTimeRef.current = timestamp;
+
+      const child = divRef.current;
+      const parent = child?.parentElement;
+      if (!parent || !child) {
+        animationRef.current = requestAnimationFrame(animate);
+        return;
+      }
+
+      const maxTop = Math.max(0, parent.clientHeight - child.clientHeight);
+      const speed = 0.3; // pixels per millisecond
+      const movement = speed * deltaTime;
+
+      setTop(prevTop => {
+        let newTop = prevTop;
+
+        if (isKeyPressed('arrowup')) {
+          newTop = Math.max(0, newTop - movement);
+        }
+        if (isKeyPressed('arrowdown')) {
+          newTop = Math.min(maxTop, newTop + movement);
+        }
+
+        return newTop;
+      });
+
+      animationRef.current = requestAnimationFrame(animate);
+    };
+
+    animationRef.current = requestAnimationFrame(animate);
+    return () => {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
+  }, []);
+
   return (
     <div
       ref={divRef}
-      className="bg-black w-5 h-25 absolute"
-      style={{ top: `${top}px`, right: '20px' }}
+      className="w-4 h-32 absolute rounded-lg bg-black dark:bg-white shadow-lg"
+      style={{ 
+        top: `${top}px`, 
+        right: '32px',
+      }}
       id='rightVertical'
     />
   );

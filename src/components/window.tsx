@@ -34,7 +34,7 @@ export default function Window({
   return (
     <div
       id="window"
-    className={`box-border absolute w-96 h-96 min-w-[136px] min-h-[160px] border-2 border-gray-400 bg-white ${className}`}
+    className={`box-border absolute w-96 h-96 min-w-[136px] min-h-[160px] border-2 border-border bg-card dark:bg-card ${className}`}
  
       onMouseMove={(e) => OnEdge(e)}
       onMouseDown={(e) => Resize(e)}

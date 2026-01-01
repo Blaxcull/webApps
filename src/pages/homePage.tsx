@@ -12,7 +12,7 @@ export default function HomePage(){
       <Button variant="outline" onDoubleClick={() => setIsOpen(true)}>
       Button
       </Button>
-      {isOpen && <Pong />}
+      {isOpen && <Pong onClose={() => setIsOpen(false)} />}
       </>
 );
 
